@@ -31,12 +31,21 @@ async def get_book(book_id: int) -> dict:
             return book
 
 @app.put("/books/{book_id}")
-async def update_book(book_id: int) -> dict:
-    pass
+async def update_book(book_id: int, updated_book: Book):
+    for index, book in enumerate(books):
+        if book["id"] == book_id:
+            books[index] = updated_book.dict()
+            return updated_book
 
 @app.delete("/books/{book_id}")
-async def delete_book(book_id: int) -> dict:
-    pass
+async def delete_book(book_id: int):
+    for index, book in enumerate(books):
+        if book["id"] == book_id:
+            deleted_book = books.pop(index)
+            return {
+                "message": "Book deleted successfully",
+                "book": deleted_book
+            }
 
 
 
